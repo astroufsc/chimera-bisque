@@ -30,6 +30,8 @@ class TheSkyXTelescope(TelescopeBase):
         # does not implement FindHome.
         "find_home_on_unpark": True,
         "max_find_home_time_sec": 300,
+        # DEBUG-trace every scripting round-trip; off: the pollers run several Hz
+        "log_protocol": False,
     }
 
     def __init__(self):
@@ -46,6 +48,7 @@ class TheSkyXTelescope(TelescopeBase):
                 self.log,
                 host=self["skyx_host"],
                 port=int(self["skyx_port"]),
+                log_protocol=bool(self["log_protocol"]),
             )
             self._driver.connect()
             self.log.info("Connected TheSkyX successfully")
