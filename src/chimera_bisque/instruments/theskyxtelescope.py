@@ -146,7 +146,7 @@ class TheSkyXTelescope(TelescopeBase):
         """
         self._validate_alt_az(alt, az)
 
-        site = self.site()
+        site = self.get_site()
         ra, dec = site.alt_az_to_ra_dec(alt, az)
 
         # alt_az_to_ra_dec works off the local sidereal time, so its RA/Dec is
@@ -216,7 +216,7 @@ class TheSkyXTelescope(TelescopeBase):
             ra, dec = self._driver.get_ra_dec()
         except TheSkyXCommandError as e:
             raise RuntimeError(f"Failed to get position: {e}")
-        site = self.site()
+        site = self.get_site()
         alt, az = site.ra_dec_to_alt_az(ra, dec)
         return alt, az
 
